@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+:root {
+  --fondo-azul-oscuro: #08182b;
+  --vidrio-azul: rgba(13, 37, 66, 0.72);
+  --tinta-clara: #f8fcff;
+  --celeste-principal: #38bdf8;
+  --celeste-suave: #bae6fd;
+  --azul-profundo-tinta: #0b1f3a;
+}
+
+@theme inline {
+  --color-background: var(--fondo-azul-oscuro);
+  --color-foreground: var(--tinta-clara);
+  --font-sans: var(--font-sans-santa), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif-santa), ui-serif, Georgia, serif;
+  --font-hand: var(--font-hand-santa), cursive, serif;
+}
+
+body {
+  background-color: var(--fondo-azul-oscuro);
+  background-image:
+    radial-gradient(circle at 15% 18%, rgba(56, 189, 248, 0.32), transparent 42%),
+    radial-gradient(circle at 85% 15%, rgba(224, 242, 254, 0.2), transparent 38%),
+    radial-gradient(circle at 75% 82%, rgba(14, 116, 194, 0.38), transparent 48%),
+    radial-gradient(circle at 20% 85%, rgba(125, 211, 252, 0.22), transparent 44%),
+    linear-gradient(155deg, #071526 0%, #0d2747 50%, #081c36 100%);
+  background-attachment: fixed;
+  color: var(--tinta-clara);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+.vidrio-polar {
+  background: linear-gradient(
+    145deg,
+    rgba(18, 50, 88, 0.72) 0%,
+    rgba(10, 30, 56, 0.68) 100%
+  );
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  box-shadow:
+    0 20px 45px -16px rgba(2, 10, 24, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Borde troquelado tipo sello postal / postal real */
+.borde-sello-postal {
+  background-color: #f8fcff;
+  -webkit-mask:
+    linear-gradient(#000 0 0) 50% 50% / calc(100% - 14px) calc(100% - 14px) no-repeat,
+    radial-gradient(circle at 9px 0px, transparent 5px, #000 5.5px) 0 0 / 18px 8px repeat-x,
+    radial-gradient(circle at 9px 8px, transparent 5px, #000 5.5px) 0 100% / 18px 8px repeat-x,
+    radial-gradient(circle at 0px 9px, transparent 5px, #000 5.5px) 0 0 / 8px 18px repeat-y,
+    radial-gradient(circle at 8px 9px, transparent 5px, #000 5.5px) 100% 0 / 8px 18px repeat-y;
+  mask:
+    linear-gradient(#000 0 0) 50% 50% / calc(100% - 14px) calc(100% - 14px) no-repeat,
+    radial-gradient(circle at 9px 0px, transparent 5px, #000 5.5px) 0 0 / 18px 8px repeat-x,
+    radial-gradient(circle at 9px 8px, transparent 5px, #000 5.5px) 0 100% / 18px 8px repeat-x,
+    radial-gradient(circle at 0px 9px, transparent 5px, #000 5.5px) 0 0 / 8px 18px repeat-y,
+    radial-gradient(circle at 8px 9px, transparent 5px, #000 5.5px) 100% 0 / 8px 18px repeat-y;
+}
+
+.sello-estampilla {
+  background-color: #0b2b52;
+  -webkit-mask:
+    linear-gradient(#000 0 0) 50% 50% / calc(100% - 8px) calc(100% - 8px) no-repeat,
+    radial-gradient(circle at 5px 0px, transparent 2.8px, #000 3.2px) 0 0 / 10px 5px repeat-x,
+    radial-gradient(circle at 5px 5px, transparent 2.8px, #000 3.2px) 0 100% / 10px 5px repeat-x,
+    radial-gradient(circle at 0px 5px, transparent 2.8px, #000 3.2px) 0 0 / 5px 10px repeat-y,
+    radial-gradient(circle at 5px 5px, transparent 2.8px, #000 3.2px) 100% 0 / 5px 10px repeat-y;
+  mask:
+    linear-gradient(#000 0 0) 50% 50% / calc(100% - 8px) calc(100% - 8px) no-repeat,
+    radial-gradient(circle at 5px 0px, transparent 2.8px, #000 3.2px) 0 0 / 10px 5px repeat-x,
+    radial-gradient(circle at 5px 5px, transparent 2.8px, #000 3.2px) 0 100% / 10px 5px repeat-x,
+    radial-gradient(circle at 0px 5px, transparent 2.8px, #000 3.2px) 0 0 / 5px 10px repeat-y,
+    radial-gradient(circle at 5px 5px, transparent 2.8px, #000 3.2px) 100% 0 / 5px 10px repeat-y;
+}
+
+.borde-aereo {
+  background: repeating-linear-gradient(
+    -45deg,
+    #0b2b52 0px,
+    #0b2b52 10px,
+    #f8fcff 10px,
+    #f8fcff 18px,
+    #38bdf8 18px,
+    #38bdf8 28px,
+    #f8fcff 28px,
+    #f8fcff 36px
+  );
+}
+
+@keyframes caer-nieve {
+  0% {
+    transform: translate3d(0, -12px, 0);
+  }
+  50% {
+    transform: translate3d(14px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(-10px, 105vh, 0);
+  }
+}
+
+.copo-nieve {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 8px rgba(125, 211, 252, 0.45);
+  animation-name: caer-nieve;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copo-nieve {
+    animation: none;
+    display: none;
+  }
+}
